@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Syxila</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f3e8ff, #d8b4fe);
+        color: #3b0764;
+        overflow-x: hidden;
+    }
+
+    section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 50px 20px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .scroll {
+        margin-top: 20px;
+        font-size: 1rem;
+        opacity: 0.7;
+    }
+
+    /* VIDEO SECTION */
+    .videos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1000px;
+    }
+
+    .video-box {
+        background: rgba(255,255,255,0.4);
+        border-radius: 15px;
+        padding: 10px;
+        backdrop-filter: blur(6px);
+    }
+
+    video, iframe {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    /* ENVELOPE */
+    .envelope {
+        width: 200px;
+        height: 130px;
+        background: #c084fc;
+        position: relative;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: transform 0.3s;
+    }
+
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: #a855f7;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transition: 0.5s;
+        transform-origin: top;
+    }
+
+    .letter {
+        display: none;
+        margin-top: 30px;
+        background: rgba(255,255,255,0.8);
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 600px;
+        line-height: 1.6;
+    }
+
+    .show-letter .letter {
+        display: block;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .show-letter .flap {
+        transform: rotateX(180deg);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section>
+    <h1>Happy Birthday, Syxila</h1>
+    <p>You are remembered.</p>
+    <div class="scroll">Scroll down ↓</div>
+</section>
+
+<!-- VIDEOS -->
+<section>
+    <h2>Moments</h2>
+    <div class="videos">
+
+        <!-- Replace src links below -->
+        <div class="video-box">
+            <video controls src="video1.mp4"></video>
+        </div>
+
+        <div class="video-box">
+            <video controls src="video2.mp4"></video>
+        </div>
+
+        <div class="video-box">
+            <video controls src="video3.mp4"></video>
+        </div>
+
+        <div class="video-box">
+            <video controls src="video4.mp4"></video>
+        </div>
+
+        <div class="video-box">
+            <video controls src="video5.mp4"></video>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRANSITION -->
+<section>
+    <p style="font-size:1.2rem; max-width:600px;">
+        Some things are not said in moments… so I built this instead.
+    </p>
+</section>
+
+<!-- ENVELOPE -->
+<section id="final">
+    <div class="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+    </div>
+
+    <div class="letter">
+        <h2>Happy Birthday, Syxila</h2>
+        <p>
+            I made all this for you.<br><br>
+            It is nothing compared to you.<br><br>
+            You are kind, sweet, gentle, adorable…<br>
+            and you have a face like a mermaid.<br><br>
+            You are remembered here, always.
+        </p>
+    </div>
+</section>
+
+<script>
+function openLetter() {
+    document.getElementById("final").classList.add("show-letter");
+}
+</script>
+
+</body>
+</html>
